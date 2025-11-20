@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t
+        t-name="attribute_set.AttributeWidgetNameField"
+        t-inherit="web.CharField"
+        t-inherit-mode="primary"
+    >
+        <xpath expr="//input" position="attributes">
+            <attribute name="t-att-list">datalistId</attribute>
+        </xpath>
+        <xpath expr="//input" position="after">
+            <datalist t-att-id="datalistId">
+                <t t-foreach="suggestions" t-as="suggestion" t-key="suggestion">
+                    <option t-att-value="suggestion" />
+                </t>
+            </datalist>
+        </xpath>
+    </t>
+</templates>

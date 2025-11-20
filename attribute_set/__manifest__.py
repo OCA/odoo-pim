@@ -16,6 +16,14 @@
         "views/attribute_set_view.xml",
         "wizard/attribute_option_wizard_view.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "attribute_set/static/src/components/widget_name_field/*",
+        ],
+        "web.assets_tests": [
+            "attribute_set/static/tests/tours/*",
+        ],
+    },
     "external_dependencies": {"python": ["unidecode"]},
     "installable": True,
 }
