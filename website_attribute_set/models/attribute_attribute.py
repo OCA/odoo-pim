@@ -7,6 +7,21 @@ from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.tools.safe_eval import safe_eval
 
+from .mixins import bump_facet_cache_version
+
+FACET_FIELDS = {
+    "attribute_group_id",
+    "attribute_set_ids",
+    "attribute_type",
+    "e_com_filter",
+    "e_com_show_count",
+    "e_com_visibility",
+    "model_id",
+    "name",
+    "sequence",
+    "ttype",
+}
+
 
 class AttributeAttribute(models.Model):
     _inherit = "attribute.attribute"
@@ -226,3 +241,20 @@ class AttributeAttribute(models.Model):
                     raise ValidationError(
                         self.env._("Invalid domain: %s", str(e))
                     ) from e
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        records = super().create(vals_list)
+        bump_facet_cache_version(self.env)
+        return records
+
+    def write(self, vals):
+        res = super().write(vals)
+        if FACET_FIELDS.intersection(vals):
+            bump_facet_cache_version(self.env)
+        return res
+
+    def unlink(self):
+        res = super().unlink()
+        bump_facet_cache_version(self.env)
+        return res
