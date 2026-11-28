@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-11-27 13:12+0000\n"
+"PO-Revision-Date: 2026-11-28 17:46+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: none\n"
 "Language: it\n"
@@ -115,7 +115,7 @@ msgstr "E-Commerce"
 #. module: website_attribute_set
 #: model:ir.model.fields,field_description:website_attribute_set.field_attribute_attribute__e_com_digit_grouping
 msgid "E-Commerce Digit Grouping"
-msgstr ""
+msgstr "Numero raggruppamento e-commerce"
 
 #. module: website_attribute_set
 #: model:ir.model.fields,field_description:website_attribute_set.field_attribute_attribute__e_com_filter
@@ -185,6 +185,11 @@ msgid ""
 "years,\n"
 "        serial numbers or codes."
 msgstr ""
+"Per gli attributi numerici (interi/decimali), visualizzare il valore sul "
+"sito web con \n"
+"        il separatore delle migliaia (ad es. 42.000). Disabilitare tale "
+"impostazione \n"
+"        per anni, numeri di serie o codici."
 
 #. module: website_attribute_set
 #: model:ir.model.fields,field_description:website_attribute_set.field_attribute_attribute__id
@@ -312,7 +317,7 @@ msgstr ""
 #. module: website_attribute_set
 #: model_terms:ir.ui.view,arch_db:website_attribute_set.variants
 msgid "Yes"
-msgstr ""
+msgstr "Si"
 
 #. module: website_attribute_set
 #: model:ir.ui.menu,name:website_attribute_set.menu_public_category
