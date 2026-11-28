@@ -6,6 +6,7 @@
 
 from unittest import mock
 
+from odoo.exceptions import AccessError, UserError
 from odoo.tests import common
 
 
@@ -66,42 +67,163 @@ class TestAttributeSet(common.TransactionCase):
         self.assertEqual(attribute.ttype, "many2many")
         self.assertEqual(attribute.relation, "attribute.option")
 
-    def test_wizard_validate(self):
-        model_id = self.env["ir.model"].search([("model", "=", "res.partner")])
-        attribute = self._create_attribute(
+    def _create_relation_attribute(self, model="res.partner"):
+        return self._create_attribute(
             {
                 "attribute_type": "select",
-                "option_ids": [
-                    (0, 0, {"name": "Value 1"}),
-                    (0, 0, {"name": "Value 2"}),
-                ],
-                "relation_model_id": model_id.id,
+                "relation_model_id": self.env["ir.model"]._get(model).id,
             }
         )
-        PartnerModel = self.env["res.partner"]
-        partner = PartnerModel.create({"name": "John Doe"})
-        vals = {
-            "attribute_id": attribute.id,
-            "option_ids": [[4, partner.id]],
-        }
-        OptionWizard = self.env["attribute.option.wizard"]
-        # attribute has only two options
-        len_2 = len(attribute.option_ids)
-        self.assertTrue(len_2 == 2)
-        # a new option should be created
-        wizard1 = OptionWizard.create(vals)
-        len_3 = len(attribute.option_ids)
-        self.assertTrue(len_3 > 2)
-        self.assertIn(partner.name, attribute.option_ids.mapped("name"))
-        vals = {
-            "attribute_id": attribute.id,
-        }
-        # no option should be created
-        # as option_ids key is not passed in vals
-        wizard2 = OptionWizard.create(vals)
-        len_default = len(attribute.option_ids)
-        self.assertTrue(wizard1 != wizard2)
-        self.assertEqual(len_default, len_3)
+
+    def test_button_add_options_returns_client_action(self):
+        attribute = self._create_relation_attribute()
+        partner = self.env["res.partner"].create({"name": "John Doe"})
+        attribute.add_relation_options([partner.id])
+        action = attribute.button_add_options()
+        self.assertEqual(action["type"], "ir.actions.client")
+        self.assertEqual(action["tag"], "attribute_set.open_attribute_options")
+        params = action["params"]
+        self.assertEqual(params["attribute_id"], attribute.id)
+        self.assertEqual(params["res_model"], "res.partner")
+        self.assertEqual(params["excluded_ids"], [partner.id])
+
+    def test_button_add_options_without_relation_model(self):
+        attribute = self._create_attribute({"attribute_type": "select"})
+        with self.assertRaises(UserError):
+            attribute.button_add_options()
+
+    def test_button_add_options_removes_stale_options(self):
+        attribute = self._create_relation_attribute()
+        partner = self.env["res.partner"].create({"name": "John Doe"})
+        other = self.env["res.partner"].create({"name": "Jane Doe"})
+        attribute.add_relation_options([partner.id, other.id])
+        stale_option = attribute.option_ids.filtered(lambda o: o.value_ref == partner)
+        partner.unlink()
+        action = attribute.button_add_options()
+        self.assertFalse(stale_option.exists())
+        self.assertEqual(len(attribute.option_ids), 1)
+        self.assertEqual(action["params"]["excluded_ids"], [other.id])
+
+    def test_add_relation_options_other_model(self):
+        attribute = self._create_relation_attribute(model="res.country")
+        countries = self.env.ref("base.be") | self.env.ref("base.fr")
+        attribute.add_relation_options(countries.ids)
+        self.assertEqual(
+            {option.value_ref for option in attribute.option_ids}, set(countries)
+        )
+        self.assertEqual(
+            set(attribute.option_ids.mapped("name")), set(countries.mapped("name"))
+        )
+
+    def test_add_relation_options_single(self):
+        attribute = self._create_relation_attribute()
+        partner = self.env["res.partner"].create({"name": "John Doe"})
+        option_ids = attribute.add_relation_options([partner.id])
+        self.assertEqual(attribute.option_ids.ids, option_ids)
+        self.assertEqual(attribute.option_ids.name, partner.display_name)
+        self.assertEqual(attribute.option_ids.value_ref, partner)
+
+    def test_add_relation_options_multiple(self):
+        attribute = self._create_relation_attribute()
+        partners = self.env["res.partner"].create(
+            [{"name": "John Doe"}, {"name": "Jane Doe"}]
+        )
+        attribute.add_relation_options(partners.ids)
+        self.assertEqual(len(attribute.option_ids), 2)
+        self.assertEqual(
+            {option.value_ref for option in attribute.option_ids}, set(partners)
+        )
+
+    def test_add_relation_options_no_duplicate_option(self):
+        attribute = self._create_relation_attribute()
+        partner = self.env["res.partner"].create({"name": "John Doe"})
+        other = self.env["res.partner"].create({"name": "Jane Doe"})
+        attribute.add_relation_options([partner.id])
+        option_ids = attribute.add_relation_options([partner.id, other.id])
+        self.assertEqual(len(option_ids), 1)
+        self.assertEqual(len(attribute.option_ids), 2)
+        self.assertEqual(attribute.add_relation_options([partner.id]), [])
+        self.assertEqual(len(attribute.option_ids), 2)
+
+    def test_add_relation_options_duplicate_input_ids(self):
+        attribute = self._create_relation_attribute()
+        partner = self.env["res.partner"].create({"name": "John Doe"})
+        attribute.add_relation_options([partner.id, partner.id])
+        self.assertEqual(len(attribute.option_ids), 1)
+
+    def test_add_relation_options_nonexistent_record(self):
+        attribute = self._create_relation_attribute()
+        partner = self.env["res.partner"].create({"name": "John Doe"})
+        missing_id = partner.id + 100000
+        with self.assertRaises(UserError):
+            attribute.add_relation_options([partner.id, missing_id])
+        # Nothing is created when part of the selection is invalid
+        self.assertFalse(attribute.option_ids)
+
+    def test_add_relation_options_invalid_ids(self):
+        attribute = self._create_relation_attribute()
+        for invalid in ("1", [True], ["1"], [1.5], [None]):
+            with self.assertRaises(UserError):
+                attribute.add_relation_options(invalid)
+
+    def test_add_relation_options_no_relation_model(self):
+        attribute = self._create_attribute({"attribute_type": "select"})
+        partner = self.env["res.partner"].create({"name": "John Doe"})
+        with self.assertRaises(UserError):
+            attribute.add_relation_options([partner.id])
+
+    def test_add_relation_options_requires_single_attribute(self):
+        attributes = self._create_relation_attribute() | self._create_attribute(
+            {"attribute_type": "multiselect"}
+        )
+        with self.assertRaises(ValueError):
+            attributes.add_relation_options([])
+
+    def test_add_relation_options_access_rights(self):
+        attribute = self._create_relation_attribute()
+        partner = self.env["res.partner"].create({"name": "John Doe"})
+        user = self.env["res.users"].create(
+            {
+                "name": "Basic User",
+                "login": "attribute_basic_user",
+                "group_ids": [(6, 0, [self.env.ref("base.group_user").id])],
+            }
+        )
+        # An internal user cannot create attribute options
+        with self.assertRaises(AccessError):
+            attribute.with_user(user).add_relation_options([partner.id])
+        self.assertFalse(attribute.option_ids)
+
+    def test_add_relation_options_record_rule(self):
+        attribute = self._create_relation_attribute()
+        allowed, forbidden = self.env["res.partner"].create(
+            [{"name": "Allowed"}, {"name": "Forbidden"}]
+        )
+        manager = self.env["res.users"].create(
+            {
+                "name": "Attribute Manager",
+                "login": "attribute_manager",
+                "group_ids": [(6, 0, [self.env.ref("base.group_erp_manager").id])],
+            }
+        )
+        self.env["ir.rule"].create(
+            {
+                "name": "Hide one partner",
+                "model_id": self.model_id,
+                "domain_force": f"[('id', '!=', {forbidden.id})]",
+                "groups": [(6, 0, [self.env.ref("base.group_user").id])],
+                "perm_read": True,
+                "perm_write": False,
+                "perm_create": False,
+                "perm_unlink": False,
+            }
+        )
+        attribute_as_manager = attribute.with_user(manager)
+        with self.assertRaises(AccessError):
+            attribute_as_manager.add_relation_options([allowed.id, forbidden.id])
+        self.assertFalse(attribute.option_ids)
+        attribute_as_manager.add_relation_options([allowed.id])
+        self.assertEqual(attribute.option_ids.value_ref, allowed)
 
     def test_copy_custom_attribute(self):
         attribute = self._create_attribute({"attribute_type": "char"})

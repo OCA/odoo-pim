@@ -14,8 +14,12 @@
         "views/attribute_group_view.xml",
         "views/attribute_option_view.xml",
         "views/attribute_set_view.xml",
-        "wizard/attribute_option_wizard_view.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "attribute_set/static/src/js/attribute_option_dialog.esm.js",
+        ],
+    },
     "external_dependencies": {"python": ["unidecode"]},
     "installable": True,
 }

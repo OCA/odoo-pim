@@ -11,7 +11,7 @@ import re
 from lxml import etree
 
 from odoo import api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 
 from ..utils.orm import setup_modifiers
 
@@ -314,25 +314,95 @@ class AttributeAttribute(models.Model):
             if self.domain != "[]":
                 self.option_ids = [(5, 0)]
 
+    def _get_option_record_ids(self):
+        """Return the ids of the relational records already used by the options."""
+        self.ensure_one()
+        model = self.relation_model_id.model
+        return sorted(
+            {
+                option.value_ref.id
+                for option in self.option_ids
+                if option.value_ref and option.value_ref._name == model
+            }
+        )
+
     def button_add_options(self):
         self.ensure_one()
+        if not self.relation_model_id:
+            raise UserError(self.env._("Please select a Relational Model first."))
         # Before adding another option delete the ones which are linked
-        # to a deleted object
+        # to a deleted object. A Reference field returns a (possibly
+        # non-existent) record, so its existence must be checked explicitly.
         for option in self.option_ids:
-            if not option.value_ref:
+            if not option.value_ref or not option.value_ref.exists():
                 option.unlink()
-        # Then open the Options Wizard which will display an 'opt_ids' m2m field related
-        # to the 'relation_model_id' model
+        # Then let the client open a record selector on the 'relation_model_id'
+        # model. The selected records are sent back to 'add_relation_options'.
+        # The relational model and the excluded ids are only UI hints:
+        # 'add_relation_options' derives and validates everything on its own.
         return {
-            # context since 17.0 will be dropped in views
-            # unless we suffix it's key with _view_ref
-            "context": {"attribute_id_view_ref": self.id},
-            "name": self.env._("Options Wizard"),
-            "view_mode": "form",
-            "res_model": "attribute.option.wizard",
-            "type": "ir.actions.act_window",
-            "target": "new",
+            "type": "ir.actions.client",
+            "name": self.env._("Load Attribute Options"),
+            "tag": "attribute_set.open_attribute_options",
+            "params": {
+                "attribute_id": self.id,
+                "res_model": self.relation_model_id.model,
+                "excluded_ids": self._get_option_record_ids(),
+                "title": self.env._("Load Attribute Options"),
+            },
         }
+
+    def add_relation_options(self, record_ids):
+        """Create the attribute options matching records of the relational model.
+
+        :param record_ids: ids of records of ``relation_model_id.model``.
+        :return: ids of the newly created ``attribute.option`` records.
+        """
+        self.ensure_one()
+        if not self.relation_model_id:
+            raise UserError(
+                self.env._(
+                    "The attribute %(attribute)s has no Relational Model.",
+                    attribute=self.display_name,
+                )
+            )
+        model = self.relation_model_id.model
+        if model not in self.env:
+            raise UserError(
+                self.env._("The model %(model)s does not exist.", model=model)
+            )
+        if not isinstance(record_ids, list | tuple) or not all(
+            isinstance(rec_id, int) and not isinstance(rec_id, bool)
+            for rec_id in record_ids
+        ):
+            raise UserError(self.env._("Invalid list of record ids."))
+        # Drop duplicates while preserving the selection order
+        record_ids = list(dict.fromkeys(record_ids))
+        if not record_ids:
+            return []
+        records = self.env[model].browse(record_ids).exists()
+        missing_ids = set(record_ids) - set(records.ids)
+        if missing_ids:
+            raise UserError(
+                self.env._(
+                    "The following records of %(model)s do not exist: %(ids)s",
+                    model=model,
+                    ids=", ".join(str(rec_id) for rec_id in sorted(missing_ids)),
+                )
+            )
+        # No sudo: the current user must be allowed to read the records
+        records.check_access("read")
+        existing_ids = set(self._get_option_record_ids())
+        vals_list = [
+            {
+                "attribute_id": self.id,
+                "name": record.display_name,
+                "value_ref": f"{model},{record.id}",
+            }
+            for record in records
+            if record.id not in existing_ids
+        ]
+        return self.env["attribute.option"].create(vals_list).ids
 
     # Attribute types whose ORM convert_to_read() returns a Python object that
     # json.dumps() cannot serialise (datetime, date, bytes).  Until
@@ -473,16 +543,6 @@ class AttributeAttribute(models.Model):
     def _get_filename_value(self, record):
         filename = f"{self.field_id.name}_filename"
         return record[filename]
-
-    def _delete_related_option_wizard(self, option_vals):
-        """Delete related attribute's options wizards."""
-        self.ensure_one()
-        for option_change in option_vals:
-            if option_change[0] == 2:
-                self.env["attribute.option.wizard"].search(
-                    [("attribute_id", "=", self.id)]
-                ).unlink()
-                break
 
     def _delete_old_fields_options(self, options):
         """Delete outdated attribute's field values on existing records."""
