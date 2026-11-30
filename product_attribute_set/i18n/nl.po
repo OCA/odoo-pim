@@ -29,10 +29,20 @@ msgid "Attribute Set"
 msgstr "Kenmerkenset"
 
 #. module: product_attribute_set
+#: model_terms:ir.ui.view,arch_db:product_attribute_set.res_config_settings_view_form
+msgid "Attribute Sets"
+msgstr ""
+
+#. module: product_attribute_set
 #: model_terms:ir.ui.view,arch_db:product_attribute_set.product_template_form_view
 #: model_terms:ir.ui.view,arch_db:product_attribute_set.product_variant_easy_edit_view
 msgid "Attributes"
 msgstr "Kenmerken"
+
+#. module: product_attribute_set
+#: model:ir.model,name:product_attribute_set.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
 
 #. module: product_attribute_set
 #: model:ir.model.fields,field_description:product_attribute_set.field_product_category__attribute_set_id
@@ -44,6 +54,7 @@ msgstr "Standaard kenmerkenset"
 #: model:ir.model.fields,field_description:product_attribute_set.field_product_category__display_name
 #: model:ir.model.fields,field_description:product_attribute_set.field_product_product__display_name
 #: model:ir.model.fields,field_description:product_attribute_set.field_product_template__display_name
+#: model:ir.model.fields,field_description:product_attribute_set.field_res_config_settings__display_name
 msgid "Display Name"
 msgstr "Schermnaam"
 
@@ -52,8 +63,15 @@ msgstr "Schermnaam"
 #: model:ir.model.fields,field_description:product_attribute_set.field_product_category__id
 #: model:ir.model.fields,field_description:product_attribute_set.field_product_product__id
 #: model:ir.model.fields,field_description:product_attribute_set.field_product_template__id
+#: model:ir.model.fields,field_description:product_attribute_set.field_res_config_settings__id
 msgid "ID"
 msgstr "ID"
+
+#. module: product_attribute_set
+#: model:ir.model.fields,field_description:product_attribute_set.field_res_config_settings__attribute_set_show_native_everywhere
+#: model_terms:ir.ui.view,arch_db:product_attribute_set.res_config_settings_view_form
+msgid "Native attributes on every product form"
+msgstr ""
 
 #. module: product_attribute_set
 #: model:ir.model,name:product_attribute_set.model_product_template
@@ -69,3 +87,25 @@ msgstr "Productcategorie"
 #: model:ir.model,name:product_attribute_set.model_product_product
 msgid "Product Variant"
 msgstr "Productvariant"
+
+#. module: product_attribute_set
+#: model_terms:ir.ui.view,arch_db:product_attribute_set.res_config_settings_view_form
+msgid ""
+"Show the native attributes of a product's attribute set in the Attributes "
+"tab whatever the menu (Sales, Inventory, Purchase...) used to open the "
+"product form. Native attributes used in an attribute set are then only shown "
+"in the Attributes tab, so they are hidden on products whose set does not "
+"contain them."
+msgstr ""
+
+#. module: product_attribute_set
+#: model:ir.model.fields,help:product_attribute_set.field_res_config_settings__attribute_set_show_native_everywhere
+msgid ""
+"When enabled, the native attributes belonging to a product's attribute set "
+"are shown in the Attributes tab whatever the menu (Sales, Inventory, "
+"Purchase...) used to open the product form. Every native attribute used in "
+"an attribute set is then removed from its usual place in the form and only "
+"shown in the Attributes tab, so it is hidden on products whose attribute set "
+"does not contain it. When disabled, only actions that set the "
+"'include_native_attribute_view_ref' context display them."
+msgstr ""

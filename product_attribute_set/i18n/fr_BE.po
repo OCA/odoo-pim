@@ -27,15 +27,20 @@ msgid "Attribute Set"
 msgstr "Ensemble d'attribut"
 
 #. module: product_attribute_set
+#: model_terms:ir.ui.view,arch_db:product_attribute_set.res_config_settings_view_form
+msgid "Attribute Sets"
+msgstr ""
+
+#. module: product_attribute_set
 #: model_terms:ir.ui.view,arch_db:product_attribute_set.product_template_form_view
 #: model_terms:ir.ui.view,arch_db:product_attribute_set.product_variant_easy_edit_view
 msgid "Attributes"
 msgstr "Attributs"
 
 #. module: product_attribute_set
-#: model:attribute.set,name:product_attribute_set.computer_attribute_set
-msgid "Computer"
-msgstr "Ordinateur"
+#: model:ir.model,name:product_attribute_set.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
 
 #. module: product_attribute_set
 #: model:ir.model.fields,field_description:product_attribute_set.field_product_category__attribute_set_id
@@ -43,29 +48,28 @@ msgid "Default Attribute Set"
 msgstr "Ensemble d'attribut par défaut"
 
 #. module: product_attribute_set
-#: model:attribute.option,name:product_attribute_set.computer_processor_attribute_option_1
-msgid "Intel i5"
+#: model:ir.model.fields,field_description:product_attribute_set.field_attribute_attribute__display_name
+#: model:ir.model.fields,field_description:product_attribute_set.field_product_category__display_name
+#: model:ir.model.fields,field_description:product_attribute_set.field_product_product__display_name
+#: model:ir.model.fields,field_description:product_attribute_set.field_product_template__display_name
+#: model:ir.model.fields,field_description:product_attribute_set.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nom affiché"
+
+#. module: product_attribute_set
+#: model:ir.model.fields,field_description:product_attribute_set.field_attribute_attribute__id
+#: model:ir.model.fields,field_description:product_attribute_set.field_product_category__id
+#: model:ir.model.fields,field_description:product_attribute_set.field_product_product__id
+#: model:ir.model.fields,field_description:product_attribute_set.field_product_template__id
+#: model:ir.model.fields,field_description:product_attribute_set.field_res_config_settings__id
+msgid "ID"
 msgstr ""
 
 #. module: product_attribute_set
-#: model:attribute.option,name:product_attribute_set.computer_processor_attribute_option_2
-msgid "Intel i6"
+#: model:ir.model.fields,field_description:product_attribute_set.field_res_config_settings__attribute_set_show_native_everywhere
+#: model_terms:ir.ui.view,arch_db:product_attribute_set.res_config_settings_view_form
+msgid "Native attributes on every product form"
 msgstr ""
-
-#. module: product_attribute_set
-#: model:attribute.option,name:product_attribute_set.computer_processor_attribute_option_3
-msgid "Intel i7"
-msgstr ""
-
-#. module: product_attribute_set
-#: model:attribute.set,name:product_attribute_set.mouse_attribute_set
-msgid "Mouse"
-msgstr "Souris"
-
-#. module: product_attribute_set
-#: model:ir.model.fields,field_description:product_attribute_set.computer_processor_attribute_ir_model_fields
-msgid "Processor"
-msgstr "Processeur"
 
 #. module: product_attribute_set
 #: model:ir.model,name:product_attribute_set.model_product_template
@@ -83,24 +87,47 @@ msgid "Product Variant"
 msgstr ""
 
 #. module: product_attribute_set
-#: model:attribute.group,name:product_attribute_set.computer_technical_attribute_group
-msgid "Technical"
-msgstr "Technique"
+#: model_terms:ir.ui.view,arch_db:product_attribute_set.res_config_settings_view_form
+msgid ""
+"Show the native attributes of a product's attribute set in the Attributes "
+"tab whatever the menu (Sales, Inventory, Purchase...) used to open the "
+"product form. Native attributes used in an attribute set are then only shown "
+"in the Attributes tab, so they are hidden on products whose set does not "
+"contain them."
+msgstr ""
 
 #. module: product_attribute_set
-#: model:ir.model.fields,field_description:product_attribute_set.computer_tech_description_attribute_ir_model_fields
-msgid "Technical Description"
-msgstr "Description Technique"
+#: model:ir.model.fields,help:product_attribute_set.field_res_config_settings__attribute_set_show_native_everywhere
+msgid ""
+"When enabled, the native attributes belonging to a product's attribute set "
+"are shown in the Attributes tab whatever the menu (Sales, Inventory, "
+"Purchase...) used to open the product form. Every native attribute used in "
+"an attribute set is then removed from its usual place in the form and only "
+"shown in the Attributes tab, so it is hidden on products whose attribute set "
+"does not contain it. When disabled, only actions that set the "
+"'include_native_attribute_view_ref' context display them."
+msgstr ""
 
-#. module: product_attribute_set
-#: model:attribute.group,name:product_attribute_set.computer_transport_attribute_group
-msgid "Transport"
-msgstr "Transport"
+#~ msgid "Computer"
+#~ msgstr "Ordinateur"
 
-#. module: product_attribute_set
-#: model:ir.model.fields,field_description:product_attribute_set.computer_linux_compatible_attribute_ir_model_fields
-msgid "X Linux Compatible"
-msgstr "Compatible linux X"
+#~ msgid "Mouse"
+#~ msgstr "Souris"
+
+#~ msgid "Processor"
+#~ msgstr "Processeur"
+
+#~ msgid "Technical"
+#~ msgstr "Technique"
+
+#~ msgid "Technical Description"
+#~ msgstr "Description Technique"
+
+#~ msgid "Transport"
+#~ msgstr "Transport"
+
+#~ msgid "X Linux Compatible"
+#~ msgstr "Compatible linux X"
 
 #~ msgid "Attribute Set Completion Rate"
 #~ msgstr "Taux d'achèvement de l'ensemble d'attribut"
@@ -122,9 +149,6 @@ msgstr "Compatible linux X"
 
 #~ msgid "Completeness Requirements"
 #~ msgstr "Exigences d'exhaustivité"
-
-#~ msgid "Display Name"
-#~ msgstr "Nom affiché"
 
 #~ msgid "Last Modified on"
 #~ msgstr "Dernière modification le"
