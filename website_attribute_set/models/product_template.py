@@ -5,9 +5,23 @@ from collections import OrderedDict
 
 from odoo import models
 
+from .mixins import bump_facet_cache_version
+
 
 class ProductTemplate(models.Model):
     _inherit = "product.template"
+
+    def write(self, vals):
+        # Assigning/removing an attribute set changes which facets the
+        # shop must show for the same matched product set.
+        set_changed = "attribute_set_id" in vals and any(
+            product.attribute_set_id.id != (vals["attribute_set_id"] or False)
+            for product in self
+        )
+        res = super().write(vals)
+        if set_changed:
+            bump_facet_cache_version(self.env)
+        return res
 
     def get_extra_attribute_values(self, extra_attribute=None):
         self.ensure_one()
