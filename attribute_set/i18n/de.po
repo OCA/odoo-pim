@@ -6,13 +6,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Neves Parrottino <neves@alineas.it>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: de\n"
+"PO-Revision-Date: 2026-12-04 16:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: attribute_set
 #: model:ir.module.module,description:base.module_attribute_set
@@ -173,52 +175,52 @@ msgstr ""
 #. module: attribute_set
 #: model:res.groups,name:attribute_set.group_advanced_attribute_set
 msgid "Advanced Attribute Set settings"
-msgstr ""
+msgstr "Erweiterte Einstellungen für Attributsätze"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_set__complete_attribute_ids
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_set_form_view
 msgid "All Attributes (inherited)"
-msgstr ""
+msgstr "Alle Attribute (geerbt)"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__allowed_attribute_set_ids
 msgid "Allowed Attribute Set"
-msgstr ""
+msgstr "Erlaubter Attributsatz"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__allowed_index_types
 msgid "Allowed Index Types"
-msgstr ""
+msgstr "Erlaubte Indextypen"
 
 #. module: attribute_set
 #: model:ir.model,name:attribute_set.model_attribute_attribute
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_attribute_form_view
 msgid "Attribute"
-msgstr ""
+msgstr "Attribut"
 
 #. module: attribute_set
 #: model:ir.model,name:attribute_set.model_attribute_group
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__attribute_group_id
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_group_form_view
 msgid "Attribute Group"
-msgstr ""
+msgstr "Attributgruppe"
 
 #. module: attribute_set
 #: model:ir.actions.act_window,name:attribute_set.attribute_group_action
 #: model:ir.ui.menu,name:attribute_set.menu_attribute_group_action
 msgid "Attribute Groups"
-msgstr ""
+msgstr "Attributgruppen"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__nature
 msgid "Attribute Nature"
-msgstr ""
+msgstr "Attributherkunft"
 
 #. module: attribute_set
 #: model:ir.model,name:attribute_set.model_attribute_option
 msgid "Attribute Option"
-msgstr ""
+msgstr "Attributoption"
 
 #. module: attribute_set
 #: model:ir.actions.act_window,name:attribute_set.attribute_option_form_action
@@ -227,7 +229,7 @@ msgstr ""
 #: model:ir.ui.menu,name:attribute_set.menu_attribute_option_action
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_attribute_form_view
 msgid "Attribute Options"
-msgstr ""
+msgstr "Attributoptionen"
 
 #. module: attribute_set
 #: model:ir.model,name:attribute_set.model_attribute_set
@@ -238,24 +240,24 @@ msgstr ""
 #: model:ir.module.module,shortdesc:base.module_attribute_set
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_set_form_view
 msgid "Attribute Set"
-msgstr ""
+msgstr "Attributsatz"
 
 #. module: attribute_set
 #: model:ir.actions.act_window,name:attribute_set.attribute_set_form_action
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__attribute_set_ids
 #: model:ir.ui.menu,name:attribute_set.menu_attribute_set_action
 msgid "Attribute Sets"
-msgstr ""
+msgstr "Attributsätze"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__attribute_type
 msgid "Attribute Type"
-msgstr ""
+msgstr "Attributtyp"
 
 #. module: attribute_set
 #: model:ir.model,name:attribute_set.model_attribute_set_owner_mixin
 msgid "Attribute set owner mixin"
-msgstr ""
+msgstr "Mixin für Besitzer von Attributsätzen"
 
 #. module: attribute_set
 #: model:ir.actions.act_window,name:attribute_set.attribute_attribute_form_action
@@ -265,17 +267,17 @@ msgstr ""
 #: model:ir.ui.menu,name:attribute_set.menu_attribute_attribute_action
 #: model:ir.ui.menu,name:attribute_set.menu_attribute_in_admin
 msgid "Attributes"
-msgstr ""
+msgstr "Attribute"
 
 #. module: attribute_set
 #: model:ir.model.fields.selection,name:attribute_set.selection__attribute_attribute__attribute_type__binary
 msgid "Binary (file)"
-msgstr ""
+msgstr "Binär (Datei)"
 
 #. module: attribute_set
 #: model:ir.model.fields.selection,name:attribute_set.selection__attribute_attribute__attribute_type__boolean
 msgid "Boolean"
-msgstr ""
+msgstr "Boolesch"
 
 #. module: attribute_set
 #. odoo-python
@@ -285,27 +287,33 @@ msgid ""
 "                        avoid conflicts with existing objects using this attribute.\n"
 "                        Please create a new one."
 msgstr ""
+"Das relationale Modell eines Attributs kann nicht geändert werden, um\n"
+"                        Konflikte mit bestehenden Objekten zu vermeiden, die "
+"dieses Attribut verwenden.\n"
+"                        Bitte legen Sie ein neues an."
 
 #. module: attribute_set
 #. odoo-python
 #: code:addons/attribute_set/models/attribute_attribute.py:0
 msgid "Can't change the type of an attribute. Please create a new one."
 msgstr ""
+"Der Typ eines Attributs kann nicht geändert werden. Bitte legen Sie ein "
+"neues an."
 
 #. module: attribute_set
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_option_wizard_form_view
 msgid "Cancel"
-msgstr ""
+msgstr "Abbrechen"
 
 #. module: attribute_set
 #: model:ir.model.fields.selection,name:attribute_set.selection__attribute_attribute__attribute_type__char
 msgid "Char"
-msgstr ""
+msgstr "Zeichen"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_set__child_ids
 msgid "Child Sets"
-msgstr ""
+msgstr "Untergeordnete Attributsätze"
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__compute
@@ -318,51 +326,58 @@ msgid ""
 "\n"
 "Modules time, datetime, dateutil are available."
 msgstr ""
+"Code zum Berechnen des Feldwertes.\n"
+"Iterieren Sie über das Recordset 'self' und weisen Sie den Feldwert zu:\n"
+"\n"
+"    for record in self:\n"
+"        record['size'] = len(record.name)\n"
+"\n"
+"Die Module time, datetime und dateutil sind verfügbar."
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__column1
 msgid "Column 1"
-msgstr ""
+msgstr "Spalte 1"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__column2
 msgid "Column 2"
-msgstr ""
+msgstr "Spalte 2"
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__column2
 msgid "Column referring to the record in the comodel table"
-msgstr ""
+msgstr "Spalte, die sich auf den Datensatz in der Comodel-Tabelle bezieht"
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__column1
 msgid "Column referring to the record in the model table"
-msgstr ""
+msgstr "Spalte, welche sich auf den Datensatz der Modelltabelle bezieht"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__company_dependent
 msgid "Company Dependent"
-msgstr ""
+msgstr "Unternehmensabhängig"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__compute
 msgid "Compute"
-msgstr ""
+msgstr "Berechnen"
 
 #. module: attribute_set
 #: model:ir.model,name:attribute_set.model_res_partner
 msgid "Contact"
-msgstr ""
+msgstr "Kontakt"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__copied
 msgid "Copied"
-msgstr ""
+msgstr "Kopiert"
 
 #. module: attribute_set
 #: model:ir.model,name:attribute_set.model_res_country
 msgid "Country"
-msgstr ""
+msgstr "Land"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__create_uid
@@ -371,12 +386,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_option_wizard__create_uid
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_set__create_uid
 msgid "Created by"
-msgstr ""
+msgstr "Erstellt von"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__create_date
 msgid "Created date"
-msgstr ""
+msgstr "Erstellungsdatum"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_group__create_date
@@ -384,37 +399,37 @@ msgstr ""
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_option_wizard__create_date
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_set__create_date
 msgid "Created on"
-msgstr ""
+msgstr "Erstellt am"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__currency_field
 msgid "Currency field"
-msgstr ""
+msgstr "Währungsfeld"
 
 #. module: attribute_set
 #: model:ir.model.fields.selection,name:attribute_set.selection__attribute_attribute__nature__custom
 msgid "Custom"
-msgstr ""
+msgstr "Benutzerdefiniert"
 
 #. module: attribute_set
 #: model:ir.model,name:attribute_set.model_attribute_option_wizard
 msgid "Custom Attributes Option"
-msgstr ""
+msgstr "Benutzerdefinierte Attributoption"
 
 #. module: attribute_set
 #: model:ir.model.fields.selection,name:attribute_set.selection__attribute_attribute__attribute_type__date
 msgid "Date"
-msgstr ""
+msgstr "Datum"
 
 #. module: attribute_set
 #: model:ir.model.fields.selection,name:attribute_set.selection__attribute_attribute__attribute_type__datetime
 msgid "Datetime"
-msgstr ""
+msgstr "Datum/Zeit"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__depends
 msgid "Dependencies"
-msgstr ""
+msgstr "Abhängigkeiten"
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__depends
@@ -423,6 +438,10 @@ msgid ""
 "\n"
 "    name, partner_id.name"
 msgstr ""
+"Abhängigkeiten des Berechnungsverfahrens; eine Komma-getrennte Liste der "
+"Feldnamen, wie\n"
+"\n"
+"    name, partner_id.name"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__display_name
@@ -434,59 +453,59 @@ msgstr ""
 #: model:ir.model.fields,field_description:attribute_set.field_res_country__display_name
 #: model:ir.model.fields,field_description:attribute_set.field_res_partner__display_name
 msgid "Display Name"
-msgstr ""
+msgstr "Anzeigename"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__domain
 msgid "Domain"
-msgstr ""
+msgstr "Domain"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__tracking
 msgid "Enable Ordered Tracking"
-msgstr ""
+msgstr "Geordnete Nachverfolgung aktivieren"
 
 #. module: attribute_set
 #. odoo-python
 #: code:addons/attribute_set/models/attribute_option.py:0
 msgid "Error!"
-msgstr ""
+msgstr "Fehler!"
 
 #. module: attribute_set
 #. odoo-python
 #: code:addons/attribute_set/models/attribute_set.py:0
 msgid "Error! You cannot create recursive attribute sets."
-msgstr ""
+msgstr "Fehler! Sie können keine rekursiven Attributsätze anlegen."
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__group_expand
 msgid "Expand Groups"
-msgstr ""
+msgstr "Gruppen erweitern"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__help
 msgid "Field Help"
-msgstr ""
+msgstr "Feldhilfe"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__field_description
 msgid "Field Label"
-msgstr ""
+msgstr "Feldbezeichnung"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__name
 msgid "Field Name"
-msgstr ""
+msgstr "Feldname"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__ttype
 msgid "Field Type"
-msgstr ""
+msgstr "Feldtyp"
 
 #. module: attribute_set
 #: model:ir.model.fields.selection,name:attribute_set.selection__attribute_attribute__attribute_type__float
 msgid "Float"
-msgstr ""
+msgstr "Gleitkommazahl"
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__relation_model_field
@@ -494,6 +513,8 @@ msgid ""
 "For many2one_reference fields, the field that stores the technical name of "
 "the target model"
 msgstr ""
+"Für many2one_reference-Felder das Feld, in dem der technische Name des "
+"Zielmodells gespeichert ist"
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__relation_field
@@ -501,21 +522,23 @@ msgid ""
 "For one2many fields, the field on the target model that implements the "
 "opposite many2one relationship"
 msgstr ""
+"Für one2many-Felder das Feld im Zielmodell, das die umgekehrte many2one-"
+"Beziehung implementiert"
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__relation
 msgid "For relationship fields, the technical name of the target model"
-msgstr ""
+msgstr "Bei Beziehungsfeldern: die technische Bezeichnung des Zielmodells"
 
 #. module: attribute_set
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_group_form_view
 msgid "Group name"
-msgstr ""
+msgstr "Gruppenname"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__groups
 msgid "Groups"
-msgstr ""
+msgstr "Gruppen"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__id
@@ -527,7 +550,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:attribute_set.field_res_country__id
 #: model:ir.model.fields,field_description:attribute_set.field_res_partner__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__required_on_views
@@ -535,6 +558,8 @@ msgid ""
 "If activated, the attribute will be mandatory on the views, but not in the "
 "database"
 msgstr ""
+"Wenn aktiviert, ist das Attribut in den Ansichten ein Pflichtfeld, nicht "
+"aber in der Datenbank"
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__group_expand
@@ -545,6 +570,14 @@ msgid ""
 "of the field contains a lot of records; usually used on models with\n"
 "few records (e.g. Stages, Job Positions, Event Types, etc.)."
 msgstr ""
+"Wenn diese Option aktiviert ist, werden alle Datensätze des Zielmodells\n"
+"in ein gruppiertes Ergebnis aufgenommen (z. B. „Gruppieren nach“-Filter, "
+"Kanban-Spalten usw.).\n"
+"Beachten Sie, dass dies die Leistung erheblich beeinträchtigen kann,\n"
+"wenn das Zielmodell des Feldes viele Datensätze enthält; normalerweise wird "
+"es bei\n"
+"Modellen mit wenigen Datensätzen (z. B. Phasen, Jobpositionen, Ereignistypen "
+"usw.) verwendet."
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__serialized
@@ -555,6 +588,14 @@ msgid ""
 "            attribute's field. Useful to increase speed requests if creating a\n"
 "            high number of attributes."
 msgstr ""
+"Wenn serialisiert, wird das Feld des Attributs im Serialisierungsfeld\n"
+"            'x_custom_json_attrs' (ein JSON mit den Werten aller "
+"serialisierten\n"
+"            Felder) gespeichert, statt eine neue SQL-Spalte für das Feld "
+"dieses\n"
+"            Attributs anzulegen. Nützlich, um Abfragen zu beschleunigen, "
+"wenn\n"
+"            sehr viele Attribute angelegt werden."
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__tracking
@@ -562,6 +603,8 @@ msgid ""
 "If set every modification done to this field is tracked. Value is used to "
 "order tracking values."
 msgstr ""
+"Wenn diese Option gesetzt ist, wird jede Änderung an diesem Feld verfolgt. "
+"Der Wert wird verwendet, um die Nachverfolgungswerte zu ordnen."
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__serialization_field_id
@@ -570,31 +613,34 @@ msgid ""
 "serialization field, instead of having its own database column. This cannot "
 "be changed after creation."
 msgstr ""
+"Wenn gesetzt, wird dieses Feld in einer zusätzlichen Struktur des "
+"Serialisierungsfeldes gespeichert anstelle einer eigenen Spalte in der "
+"Datenbank. Dies kann nach Erstellung nicht mehr geändert werden."
 
 #. module: attribute_set
 #: model:ir.model.fields.selection,name:attribute_set.selection__attribute_attribute__attribute_type__image
 msgid "Image"
-msgstr ""
+msgstr "Bild"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__modules
 msgid "In Apps"
-msgstr ""
+msgstr "In Apps"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__index
 msgid "Index"
-msgstr ""
+msgstr "Index"
 
 #. module: attribute_set
 #: model:ir.model.fields.selection,name:attribute_set.selection__attribute_attribute__attribute_type__integer
 msgid "Integer"
-msgstr ""
+msgstr "Ganzzahl"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__field_id
 msgid "Ir Model Fields"
-msgstr ""
+msgstr "Modellfelder"
 
 #. module: attribute_set
 #. odoo-python
@@ -603,6 +649,9 @@ msgid ""
 "It is not allowed to change the boolean 'Serialized'.\n"
 "                        A serialized field can not be change to non-serialized                         and vice versa."
 msgstr ""
+"Die Option 'Serialisiert' darf nicht geändert werden.\n"
+"                        Ein serialisiertes Feld kann nicht in ein nicht "
+"serialisiertes Feld geändert werden                         und umgekehrt."
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__write_uid
@@ -611,7 +660,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_option_wizard__write_uid
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_set__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "Zuletzt aktualisiert von"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__write_date
@@ -620,292 +669,293 @@ msgstr ""
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_option_wizard__write_date
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_set__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "Zuletzt aktualisiert am"
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__modules
 msgid "List of modules in which the field is defined"
-msgstr ""
+msgstr "Liste der Module, in denen das Feld definiert ist"
 
 #. module: attribute_set
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_attribute_form_view
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_option_wizard_form_view
 msgid "Load Attribute Options"
-msgstr ""
+msgstr "Attributoptionen laden"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__model_id
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_group__model_id
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_set__model_id
 msgid "Model"
-msgstr ""
+msgstr "Modell"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__model
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_set__model
 msgid "Model Name"
-msgstr ""
+msgstr "Modellname"
 
 #. module: attribute_set
 #: model:ir.model.fields.selection,name:attribute_set.selection__attribute_attribute__attribute_type__multiselect
 msgid "Multiselect"
-msgstr ""
+msgstr "Mehrfachauswahl"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_group__name
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_option__name
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_set__name
 msgid "Name"
-msgstr ""
+msgstr "Name"
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__currency_field
 msgid "Name of the Many2one field holding the res.currency"
-msgstr ""
+msgstr "Name des Many2one-Feldes, das die Währung res.currency enthält"
 
 #. module: attribute_set
 #: model:ir.model.fields.selection,name:attribute_set.selection__attribute_attribute__nature__native
 msgid "Native"
-msgstr ""
+msgstr "Nativ"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__on_delete
 msgid "On Delete"
-msgstr ""
+msgstr "On Delete"
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__on_delete
 msgid "On delete property for many2one fields"
-msgstr ""
+msgstr "On-delete-Eigenschaft für many2one-Felder"
 
 #. module: attribute_set
 #. odoo-python
 #: code:addons/attribute_set/models/attribute_attribute.py:0
 msgid "Options Wizard"
-msgstr ""
+msgstr "Optionen-Assistent"
 
 #. module: attribute_set
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_set_form_view
 msgid "Own Attributes"
-msgstr ""
+msgstr "Eigene Attribute"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_set__parent_path
 msgid "Parent Path"
-msgstr ""
+msgstr "Übergeordneter Pfad"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_set__parent_id
 msgid "Parent Set"
-msgstr ""
+msgstr "Übergeordneter Attributsatz"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_option__attribute_id
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_option_wizard__attribute_id
 msgid "Product Attribute"
-msgstr ""
+msgstr "Produktattribut"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__readonly
 msgid "Readonly"
-msgstr ""
+msgstr "Nur Lesen"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_option__value_ref
 msgid "Reference"
-msgstr ""
+msgstr "Referenz"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__related_field_id
 msgid "Related Field"
-msgstr ""
+msgstr "Bezugsfeld"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__related
 msgid "Related Field Definition"
-msgstr ""
+msgstr "Definition des Bezugsfelds"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__relation
 msgid "Related Model"
-msgstr ""
+msgstr "Zugehöriges Modell"
 
 #. module: attribute_set
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_attribute_form_view
 msgid "Related native field"
-msgstr ""
+msgstr "Zugehöriges natives Feld"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__relation_field
 msgid "Relation Field"
-msgstr ""
+msgstr "Beziehungsfeld"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__relation_model_field
 msgid "Relation Model Field"
-msgstr ""
+msgstr "Beziehungsmodellfeld"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__relation_table
 msgid "Relation Table"
-msgstr ""
+msgstr "Beziehungstabelle"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__relation_field_id
 msgid "Relation field"
-msgstr ""
+msgstr "Beziehungsfeld"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__relation_model_id
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_option__relation_model_id
 msgid "Relational Model"
-msgstr ""
+msgstr "Relationales Modell"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__required
 msgid "Required"
-msgstr ""
+msgstr "Erforderlich"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__required_on_views
 msgid "Required (on views)"
-msgstr ""
+msgstr "Erforderlich (in Ansichten)"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__sanitize
 msgid "Sanitize HTML"
-msgstr ""
+msgstr "HTML bereinigen"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__sanitize_attributes
 msgid "Sanitize HTML Attributes"
-msgstr ""
+msgstr "HTML-Attribute bereinigen"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__sanitize_form
 msgid "Sanitize HTML Form"
-msgstr ""
+msgstr "HTML-Formular bereinigen"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__sanitize_style
 msgid "Sanitize HTML Style"
-msgstr ""
+msgstr "HTML-Stil bereinigen"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__sanitize_tags
 msgid "Sanitize HTML Tags"
-msgstr ""
+msgstr "HTML-Tags bereinigen"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__sanitize_overridable
 msgid "Sanitize HTML overridable"
-msgstr ""
+msgstr "Überschreibbares HTML bereinigen"
 
 #. module: attribute_set
 #: model_terms:ir.ui.view,arch_db:attribute_set.view_attribute_option_search
 msgid "Search Attribute Options"
-msgstr ""
+msgstr "Attributoptionen durchsuchen"
 
 #. module: attribute_set
 #: model_terms:ir.ui.view,arch_db:attribute_set.view_attribute_set_search
 msgid "Search Attribute Sets"
-msgstr ""
+msgstr "Attributsätze durchsuchen"
 
 #. module: attribute_set
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_group_search_view
 #: model_terms:ir.ui.view,arch_db:attribute_set.view_attribute_attribute_search
 msgid "Search Attributes"
-msgstr ""
+msgstr "Attribute durchsuchen"
 
 #. module: attribute_set
 #: model:ir.model.fields.selection,name:attribute_set.selection__attribute_attribute__attribute_type__select
 msgid "Select"
-msgstr ""
+msgstr "Auswahl"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__selectable
 msgid "Selectable"
-msgstr ""
+msgstr "Auswählbar"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__selection_ids
 msgid "Selection Options"
-msgstr ""
+msgstr "Auswahloptionen"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__selection
 msgid "Selection Options (Deprecated)"
-msgstr ""
+msgstr "Auswahlmöglichkeiten (veraltet)"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_option__sequence
 msgid "Sequence"
-msgstr ""
+msgstr "Sequenz"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__sequence
 msgid "Sequence in Group"
-msgstr ""
+msgstr "Sequenz in der Gruppe"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_group__sequence
 msgid "Sequence in Set"
-msgstr ""
+msgstr "Sequenz im Attributsatz"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__sequence_group
 msgid "Sequence of the Group"
-msgstr ""
+msgstr "Sequenz der Gruppe"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__serialization_field_id
 msgid "Serialization Field"
-msgstr ""
+msgstr "Serialisierungsfeld"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__serialized
 msgid "Serialized"
-msgstr ""
+msgstr "Serialisiert"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__size
 msgid "Size"
-msgstr ""
+msgstr "Größe"
 
 #. module: attribute_set
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_group_tree_view
 msgid "Sort Attribute"
-msgstr ""
+msgstr "Attribute sortieren"
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__widget
 msgid "Specify widget to add to the field on the views."
 msgstr ""
+"Geben Sie das Widget an, mit dem das Feld in den Ansichten angezeigt wird."
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__store
 msgid "Stored"
-msgstr ""
+msgstr "Gespeichert"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__strip_classes
 msgid "Strip Class Attribute"
-msgstr ""
+msgstr "Klassenattribut entfernen"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__strip_style
 msgid "Strip Style Attribute"
-msgstr ""
+msgstr "Stilattribut entfernen"
 
 #. module: attribute_set
 #: model:ir.model.fields.selection,name:attribute_set.selection__attribute_attribute__attribute_type__text
 msgid "Text"
-msgstr ""
+msgstr "Text"
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_group__sequence
 msgid "The Group order in his attribute's Set"
-msgstr ""
+msgstr "Die Reihenfolge der Gruppe in ihrem Attributsatz"
 
 #. module: attribute_set
 #. odoo-python
@@ -915,11 +965,14 @@ msgid ""
 "option because its value cannot be stored as JSON. Please uncheck "
 "'Serialized' or choose a different attribute type."
 msgstr ""
+"Der Attributtyp '%(attr_type)s' ist nicht mit der Option 'Serialisiert' "
+"vereinbar, weil sein Wert nicht als JSON gespeichert werden kann. Bitte "
+"deaktivieren Sie 'Serialisiert' oder wählen Sie einen anderen Attributtyp."
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__sequence
 msgid "The attribute's order in his group"
-msgstr ""
+msgstr "Die Reihenfolge des Attributs in seiner Gruppe"
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__related
@@ -927,6 +980,8 @@ msgid ""
 "The corresponding related field, if any. This must be a dot-separated list "
 "of field names."
 msgstr ""
+"Das entsprechende Bezugsfeld, sofern vorhanden. Dies muss eine durch Punkte "
+"getrennte Liste von Feldnamen sein."
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__index
@@ -936,11 +991,16 @@ msgid ""
 "most values are empty; trigram indexes speed up text pattern searches. "
 "Leaving this empty does not remove an index that already exists."
 msgstr ""
+"Die Art des Datenbankindex, der für dieses Feld angelegt werden soll. B-Tree-"
+"Indizes unterstützen die Suche nach Gleichheit und Bereichen; ohne NULL-"
+"Werte wird der Index kleiner, wenn die meisten Werte leer sind; Trigramm-"
+"Indizes beschleunigen die Suche nach Textmustern. Bleibt das Feld leer, wird "
+"ein bereits vorhandener Index nicht entfernt."
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__model_id
 msgid "The model this field belongs to"
-msgstr ""
+msgstr "Das Modell, zu dem dieses Feld gehört."
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__domain
@@ -949,22 +1009,27 @@ msgid ""
 "specified as a Python expression defining a list of triplets. For example: "
 "[('color','=','red')]"
 msgstr ""
+"Die optionale Domain zur Einschränkung möglicher Werte für Beziehungsfelder, "
+"angegeben als Python-Ausdruck, der eine Liste von Triplets definiert. Zum "
+"Beispiel: [('color','=','red')]"
 
 #. module: attribute_set
 #. odoo-python
 #: code:addons/attribute_set/models/attribute_set.py:0
 msgid "The parent attribute set must belong to the same model as the child."
 msgstr ""
+"Der übergeordnete Attributsatz muss zum selben Modell gehören wie der "
+"untergeordnete."
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__sequence_group
 msgid "The sequence of the group"
-msgstr ""
+msgstr "Die Sequenz der Gruppe"
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__model
 msgid "The technical name of the model this field belongs to"
-msgstr ""
+msgstr "Der technische Name des Modells, zu dem dieses Feld gehört"
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_set__model
@@ -972,16 +1037,18 @@ msgid ""
 "This is a technical field in order to build filters on this one to "
 "avoidaccess on ir.model"
 msgstr ""
+"Technisches Feld, um darauf Filter aufzubauen, ohne auf ir.model zugreifen "
+"zu müssen"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__translate
 msgid "Translatable"
-msgstr ""
+msgstr "Übersetzbar"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__state
 msgid "Type"
-msgstr ""
+msgstr "Typ"
 
 #. module: attribute_set
 #. odoo-python
@@ -992,27 +1059,36 @@ msgid ""
 "\n"
 "                    If the button is not visible, you need to erase the Domain value                    and Save first."
 msgstr ""
+"Verwenden Sie die Schaltfläche 'Attributoptionen laden' oder geben Sie eine "
+"Domain an,\n"
+"                    um die verfügbaren Optionen des relationalen"
+"                    Modells festzulegen.\n"
+"\n"
+"                    Ist die Schaltfläche nicht sichtbar, leeren Sie zuerst "
+"die Domain                    und speichern Sie."
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__relation_table
 msgid ""
 "Used for custom many2many fields to define a custom relation table name"
 msgstr ""
+"Wird für benutzerdefinierte many2many-Felder verwendet, um einen eigenen "
+"Namen für die Beziehungstabelle festzulegen"
 
 #. module: attribute_set
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_option_wizard_form_view
 msgid "Validate"
-msgstr ""
+msgstr "Validieren"
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__copied
 msgid "Whether the value is copied when duplicating a record."
-msgstr ""
+msgstr "Ob der Wert bei der Datensatzduplizierung kopiert wird."
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__store
 msgid "Whether the value is stored in the database."
-msgstr ""
+msgstr "Ob der Wert in der Datenbank gespeichert wird."
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__translate
@@ -1020,16 +1096,18 @@ msgid ""
 "Whether values for this field can be translated (enables the translation "
 "mechanism for that field)"
 msgstr ""
+"Ob Inhalte des Feldes übersetzt werden können sollen (ermöglicht die "
+"Übersetzung für das Feld)"
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__company_dependent
 msgid "Whether values for this field is company dependent"
-msgstr ""
+msgstr "Ob die Werte für dieses Feld unternehmensabhängig sind"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__widget
 msgid "Widget"
-msgstr ""
+msgstr "Widget"
 
 #. module: attribute_set
 #. odoo-python
@@ -1039,13 +1117,16 @@ msgid ""
 "Specify a Python expression defining a list of triplets.\n"
 "For example : `[('color', '=', 'red')]`"
 msgstr ""
+"`%(domain)s` ist keine gültige Domain.\n"
+"Geben Sie einen Python-Ausdruck an, der eine Liste von Triplets definiert.\n"
+"Zum Beispiel: `[('color', '=', 'red')]`"
 
 #. module: attribute_set
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_option_wizard_form_view
 msgid "options_placeholder"
-msgstr ""
+msgstr "options_placeholder"
 
 #. module: attribute_set
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_option_wizard_form_view
 msgid "or"
-msgstr ""
+msgstr "oder"
