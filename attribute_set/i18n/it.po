@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-11-27 13:46+0000\n"
-"Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
+"PO-Revision-Date: 2026-12-07 14:46+0000\n"
+"Last-Translator: Neves Parrottino <neves@alineas.it>\n"
 "Language-Team: none\n"
 "Language: it\n"
 "MIME-Version: 1.0\n"
@@ -334,7 +334,7 @@ msgstr ""
 #. module: attribute_set
 #: model:res.groups,name:attribute_set.group_advanced_attribute_set
 msgid "Advanced Attribute Set settings"
-msgstr "Impostazioni avanzate set attributo"
+msgstr "Impostazioni avanzate set di attributi"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_set__complete_attribute_ids
@@ -345,7 +345,7 @@ msgstr "Tutti gli attributi (ereditati)"
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__allowed_attribute_set_ids
 msgid "Allowed Attribute Set"
-msgstr "Consente impostazione attributo"
+msgstr "Set di attributi consentito"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__allowed_index_types
@@ -399,14 +399,14 @@ msgstr "Opzioni attributo"
 #: model:ir.module.module,shortdesc:base.module_attribute_set
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_set_form_view
 msgid "Attribute Set"
-msgstr "Impostazione attibuto"
+msgstr "Set di attributi"
 
 #. module: attribute_set
 #: model:ir.actions.act_window,name:attribute_set.attribute_set_form_action
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__attribute_set_ids
 #: model:ir.ui.menu,name:attribute_set.menu_attribute_set_action
 msgid "Attribute Sets"
-msgstr "Impostazioni attributo"
+msgstr "Set di attributi"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__attribute_type
@@ -416,7 +416,7 @@ msgstr "Tipo attributo"
 #. module: attribute_set
 #: model:ir.model,name:attribute_set.model_attribute_set_owner_mixin
 msgid "Attribute set owner mixin"
-msgstr "Mixin proprietario impostazione attibuto"
+msgstr "Mixin proprietario set di attributi"
 
 #. module: attribute_set
 #: model:ir.actions.act_window,name:attribute_set.attribute_attribute_form_action
@@ -456,7 +456,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/attribute_set/models/attribute_attribute.py:0
 msgid "Can't change the type of an attribute. Please create a new one."
-msgstr "Non si può modificare il tipo di un attributo. Crarne uno nuovo."
+msgstr "Non si può modificare il tipo di un attributo. Crearne uno nuovo."
 
 #. module: attribute_set
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_option_wizard_form_view
@@ -471,7 +471,7 @@ msgstr "Carattere"
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_set__child_ids
 msgid "Child Sets"
-msgstr "Impostazioni figlio"
+msgstr "Set figli"
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__compute
@@ -582,7 +582,7 @@ msgstr "Data"
 #. module: attribute_set
 #: model:ir.model.fields.selection,name:attribute_set.selection__attribute_attribute__attribute_type__datetime
 msgid "Datetime"
-msgstr "Datetime"
+msgstr "Data e ora"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__depends
@@ -778,7 +778,7 @@ msgstr ""
 #. module: attribute_set
 #: model:ir.model.fields.selection,name:attribute_set.selection__attribute_attribute__attribute_type__image
 msgid "Image"
-msgstr "Immgine"
+msgstr "Immagine"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__modules
@@ -905,7 +905,7 @@ msgstr "Percorso padre"
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_set__parent_id
 msgid "Parent Set"
-msgstr "Impostazione padre"
+msgstr "Set padre"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_option__attribute_id
@@ -982,7 +982,7 @@ msgstr "Richiesto (nelle viste)"
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__sanitize
 msgid "Sanitize HTML"
-msgstr "Sanitizza HTLM"
+msgstr "Sanitizza HTML"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__sanitize_attributes
@@ -1017,7 +1017,7 @@ msgstr "Cerca opzioni attributo"
 #. module: attribute_set
 #: model_terms:ir.ui.view,arch_db:attribute_set.view_attribute_set_search
 msgid "Search Attribute Sets"
-msgstr "Cerca impostazioni attributo"
+msgstr "Cerca set di attributi"
 
 #. module: attribute_set
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_group_search_view
@@ -1093,7 +1093,7 @@ msgstr "Indica il widget da aggiungere al campo nella vista."
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__store
 msgid "Stored"
-msgstr "Archiviato"
+msgstr "Memorizzato"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__strip_classes
@@ -1125,7 +1125,7 @@ msgid ""
 msgstr ""
 "Il tipo di attributo '%(attr_type)s' non è compatibile con l'opzione "
 "'Serializzato' perché il suo valore non può essere memorizzato in formato "
-"JSON. Deselezionare 'Serializzato' o sceglere un tipo di attributo diverso."
+"JSON. Deselezionare 'Serializzato' o scegliere un tipo di attributo diverso."
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__sequence
@@ -1177,8 +1177,7 @@ msgstr ""
 #: code:addons/attribute_set/models/attribute_set.py:0
 msgid "The parent attribute set must belong to the same model as the child."
 msgstr ""
-"L'impostazione dell'attributo padre deve appartenere allo stesso modello del "
-"figlio."
+"Il set di attributi padre deve appartenere allo stesso modello del figlio."
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__sequence_group
@@ -1247,7 +1246,7 @@ msgstr "Se un valore è copiato nella duplicazione del record."
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__store
 msgid "Whether the value is stored in the database."
-msgstr "Se il valore è archiviato nel database."
+msgstr "Indica se il valore è memorizzato nel database."
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__translate
@@ -1276,8 +1275,8 @@ msgid ""
 "Specify a Python expression defining a list of triplets.\n"
 "For example : `[('color', '=', 'red')]`"
 msgstr ""
-"`%(domain)s` non è un nume dominio valido.\n"
-"Indicare una espressione Python che definisce una lista di triplette.\n"
+"`%(domain)s` non è un nome di dominio valido.\n"
+"Indicare un'espressione Python che definisce una lista di triplette.\n"
 "Per esempio : `[('color', '=', 'red')]`"
 
 #. module: attribute_set
