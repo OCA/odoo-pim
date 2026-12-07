@@ -13,7 +13,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: de\n"
-"PO-Revision-Date: 2026-12-04 16:46+0000\n"
+"PO-Revision-Date: 2026-12-07 18:46+0000\n"
 "X-Generator: Weblate 2026.11.2\n"
 
 #. module: pim
@@ -24,7 +24,7 @@ msgid ""
 "        "
 msgstr ""
 "\n"
-"            Der Benutzer kann Produkte bearbeiten und Attribute anlegen.\n"
+"            Der Benutzer kann Produkte bearbeiten und Merkmale anlegen.\n"
 "        "
 
 #. module: pim
@@ -37,7 +37,7 @@ msgid ""
 msgstr ""
 "\n"
 "            Der Benutzer kann Produkte bearbeiten, darf aber keine\n"
-"            Attribute anlegen.\n"
+"            Merkmale anlegen.\n"
 "        "
 
 #. module: pim
@@ -174,12 +174,12 @@ msgstr ""
 #: model:ir.actions.act_window,name:pim.attribute_group_form_action
 #: model:ir.ui.menu,name:pim.menu_attribute_group_action
 msgid "Attribute Groups"
-msgstr "Attributgruppen"
+msgstr "Merkmalsgruppen"
 
 #. module: pim
 #: model:ir.ui.menu,name:pim.main_menu_attribute
 msgid "Attributes"
-msgstr "Attribute"
+msgstr "Merkmale"
 
 #. module: pim
 #: model:ir.ui.menu,name:pim.menu_variant_attribute_value
@@ -217,13 +217,13 @@ msgstr "PIM"
 #: model:ir.actions.act_window,name:pim.attribute_attribute_form_action
 #: model:ir.ui.menu,name:pim.menu_attribute_attribute_action
 msgid "Product Attribute"
-msgstr "Produktattribut"
+msgstr "Produktmerkmal"
 
 #. module: pim
 #: model:ir.actions.act_window,name:pim.attribute_set_form_action
 #: model:ir.ui.menu,name:pim.menu_attribute_set_action
 msgid "Product Attribute Sets"
-msgstr "Produktattributsätze"
+msgstr "Produktmerkmalssätze"
 
 #. module: pim
 #: model:ir.actions.act_window,name:pim.product_attribute_value_action
