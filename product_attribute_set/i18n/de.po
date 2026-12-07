@@ -13,7 +13,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: de\n"
-"PO-Revision-Date: 2026-12-04 16:46+0000\n"
+"PO-Revision-Date: 2026-12-07 18:46+0000\n"
 "X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_attribute_set
@@ -131,24 +131,24 @@ msgstr ""
 #. module: product_attribute_set
 #: model:ir.model,name:product_attribute_set.model_attribute_attribute
 msgid "Attribute"
-msgstr "Attribut"
+msgstr "Merkmal"
 
 #. module: product_attribute_set
 #: model:ir.model.fields,field_description:product_attribute_set.field_product_product__attribute_set_id
 #: model:ir.model.fields,field_description:product_attribute_set.field_product_template__attribute_set_id
 #: model_terms:ir.ui.view,arch_db:product_attribute_set.product_template_search_view
 msgid "Attribute Set"
-msgstr "Attributsatz"
+msgstr "Merkmalssatz"
 
 #. module: product_attribute_set
 #: model_terms:ir.ui.view,arch_db:product_attribute_set.product_template_form_view
 msgid "Attributes"
-msgstr "Attribute"
+msgstr "Merkmale"
 
 #. module: product_attribute_set
 #: model:ir.model.fields,field_description:product_attribute_set.field_product_category__attribute_set_id
 msgid "Default Attribute Set"
-msgstr "Standard-Attributsatz"
+msgstr "Standard-Merkmalssatz"
 
 #. module: product_attribute_set
 #: model:ir.model.fields,field_description:product_attribute_set.field_attribute_attribute__display_name
@@ -174,7 +174,7 @@ msgstr "Produkt"
 #. module: product_attribute_set
 #: model:ir.module.module,shortdesc:base.module_product_attribute_set
 msgid "Product Attribute Set"
-msgstr "Produktattributsatz"
+msgstr "Produktmerkmalssatz"
 
 #. module: product_attribute_set
 #: model:ir.model,name:product_attribute_set.model_product_category
