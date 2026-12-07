@@ -13,7 +13,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: de\n"
-"PO-Revision-Date: 2026-12-04 16:46+0000\n"
+"PO-Revision-Date: 2026-12-07 18:46+0000\n"
 "X-Generator: Weblate 2026.11.2\n"
 
 #. module: attribute_set
@@ -175,18 +175,18 @@ msgstr ""
 #. module: attribute_set
 #: model:res.groups,name:attribute_set.group_advanced_attribute_set
 msgid "Advanced Attribute Set settings"
-msgstr "Erweiterte Einstellungen für Attributsätze"
+msgstr "Erweiterte Einstellungen für Merkmalssätze"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_set__complete_attribute_ids
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_set_form_view
 msgid "All Attributes (inherited)"
-msgstr "Alle Attribute (geerbt)"
+msgstr "Alle Merkmale (geerbt)"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__allowed_attribute_set_ids
 msgid "Allowed Attribute Set"
-msgstr "Erlaubter Attributsatz"
+msgstr "Erlaubter Merkmalssatz"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__allowed_index_types
@@ -197,30 +197,30 @@ msgstr "Erlaubte Indextypen"
 #: model:ir.model,name:attribute_set.model_attribute_attribute
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_attribute_form_view
 msgid "Attribute"
-msgstr "Attribut"
+msgstr "Merkmal"
 
 #. module: attribute_set
 #: model:ir.model,name:attribute_set.model_attribute_group
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__attribute_group_id
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_group_form_view
 msgid "Attribute Group"
-msgstr "Attributgruppe"
+msgstr "Merkmalsgruppe"
 
 #. module: attribute_set
 #: model:ir.actions.act_window,name:attribute_set.attribute_group_action
 #: model:ir.ui.menu,name:attribute_set.menu_attribute_group_action
 msgid "Attribute Groups"
-msgstr "Attributgruppen"
+msgstr "Merkmalsgruppen"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__nature
 msgid "Attribute Nature"
-msgstr "Attributherkunft"
+msgstr "Merkmalsherkunft"
 
 #. module: attribute_set
 #: model:ir.model,name:attribute_set.model_attribute_option
 msgid "Attribute Option"
-msgstr "Attributoption"
+msgstr "Merkmalsoption"
 
 #. module: attribute_set
 #: model:ir.actions.act_window,name:attribute_set.attribute_option_form_action
@@ -229,7 +229,7 @@ msgstr "Attributoption"
 #: model:ir.ui.menu,name:attribute_set.menu_attribute_option_action
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_attribute_form_view
 msgid "Attribute Options"
-msgstr "Attributoptionen"
+msgstr "Merkmalsoptionen"
 
 #. module: attribute_set
 #: model:ir.model,name:attribute_set.model_attribute_set
@@ -240,24 +240,24 @@ msgstr "Attributoptionen"
 #: model:ir.module.module,shortdesc:base.module_attribute_set
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_set_form_view
 msgid "Attribute Set"
-msgstr "Attributsatz"
+msgstr "Merkmalssatz"
 
 #. module: attribute_set
 #: model:ir.actions.act_window,name:attribute_set.attribute_set_form_action
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__attribute_set_ids
 #: model:ir.ui.menu,name:attribute_set.menu_attribute_set_action
 msgid "Attribute Sets"
-msgstr "Attributsätze"
+msgstr "Merkmalssätze"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__attribute_type
 msgid "Attribute Type"
-msgstr "Attributtyp"
+msgstr "Merkmalstyp"
 
 #. module: attribute_set
 #: model:ir.model,name:attribute_set.model_attribute_set_owner_mixin
 msgid "Attribute set owner mixin"
-msgstr "Mixin für Besitzer von Attributsätzen"
+msgstr "Mixin für Besitzer von Merkmalssätzen"
 
 #. module: attribute_set
 #: model:ir.actions.act_window,name:attribute_set.attribute_attribute_form_action
@@ -267,7 +267,7 @@ msgstr "Mixin für Besitzer von Attributsätzen"
 #: model:ir.ui.menu,name:attribute_set.menu_attribute_attribute_action
 #: model:ir.ui.menu,name:attribute_set.menu_attribute_in_admin
 msgid "Attributes"
-msgstr "Attribute"
+msgstr "Merkmale"
 
 #. module: attribute_set
 #: model:ir.model.fields.selection,name:attribute_set.selection__attribute_attribute__attribute_type__binary
@@ -287,9 +287,9 @@ msgid ""
 "                        avoid conflicts with existing objects using this attribute.\n"
 "                        Please create a new one."
 msgstr ""
-"Das relationale Modell eines Attributs kann nicht geändert werden, um\n"
+"Das relationale Modell eines Merkmals kann nicht geändert werden, um\n"
 "                        Konflikte mit bestehenden Objekten zu vermeiden, die "
-"dieses Attribut verwenden.\n"
+"dieses Merkmal verwenden.\n"
 "                        Bitte legen Sie ein neues an."
 
 #. module: attribute_set
@@ -297,8 +297,8 @@ msgstr ""
 #: code:addons/attribute_set/models/attribute_attribute.py:0
 msgid "Can't change the type of an attribute. Please create a new one."
 msgstr ""
-"Der Typ eines Attributs kann nicht geändert werden. Bitte legen Sie ein "
-"neues an."
+"Der Typ eines Merkmals kann nicht geändert werden. Bitte legen Sie ein neues "
+"an."
 
 #. module: attribute_set
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_option_wizard_form_view
@@ -313,7 +313,7 @@ msgstr "Zeichen"
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_set__child_ids
 msgid "Child Sets"
-msgstr "Untergeordnete Attributsätze"
+msgstr "Untergeordnete Merkmalssätze"
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__compute
@@ -414,7 +414,7 @@ msgstr "Benutzerdefiniert"
 #. module: attribute_set
 #: model:ir.model,name:attribute_set.model_attribute_option_wizard
 msgid "Custom Attributes Option"
-msgstr "Benutzerdefinierte Attributoption"
+msgstr "Benutzerdefinierte Merkmalsoption"
 
 #. module: attribute_set
 #: model:ir.model.fields.selection,name:attribute_set.selection__attribute_attribute__attribute_type__date
@@ -475,7 +475,7 @@ msgstr "Fehler!"
 #. odoo-python
 #: code:addons/attribute_set/models/attribute_set.py:0
 msgid "Error! You cannot create recursive attribute sets."
-msgstr "Fehler! Sie können keine rekursiven Attributsätze anlegen."
+msgstr "Fehler! Sie können keine rekursiven Merkmalssätze anlegen."
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__group_expand
@@ -558,8 +558,8 @@ msgid ""
 "If activated, the attribute will be mandatory on the views, but not in the "
 "database"
 msgstr ""
-"Wenn aktiviert, ist das Attribut in den Ansichten ein Pflichtfeld, nicht "
-"aber in der Datenbank"
+"Wenn aktiviert, ist das Merkmal in den Ansichten ein Pflichtfeld, nicht aber "
+"in der Datenbank"
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__group_expand
@@ -588,14 +588,14 @@ msgid ""
 "            attribute's field. Useful to increase speed requests if creating a\n"
 "            high number of attributes."
 msgstr ""
-"Wenn serialisiert, wird das Feld des Attributs im Serialisierungsfeld\n"
+"Wenn serialisiert, wird das Feld des Merkmals im Serialisierungsfeld\n"
 "            'x_custom_json_attrs' (ein JSON mit den Werten aller "
 "serialisierten\n"
 "            Felder) gespeichert, statt eine neue SQL-Spalte für das Feld "
 "dieses\n"
-"            Attributs anzulegen. Nützlich, um Abfragen zu beschleunigen, "
+"            Merkmals anzulegen. Nützlich, um Abfragen zu beschleunigen, "
 "wenn\n"
-"            sehr viele Attribute angelegt werden."
+"            sehr viele Merkmale angelegt werden."
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__tracking
@@ -680,7 +680,7 @@ msgstr "Liste der Module, in denen das Feld definiert ist"
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_attribute_form_view
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_option_wizard_form_view
 msgid "Load Attribute Options"
-msgstr "Attributoptionen laden"
+msgstr "Merkmalsoptionen laden"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__model_id
@@ -736,7 +736,7 @@ msgstr "Optionen-Assistent"
 #. module: attribute_set
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_set_form_view
 msgid "Own Attributes"
-msgstr "Eigene Attribute"
+msgstr "Eigene Merkmale"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_set__parent_path
@@ -746,13 +746,13 @@ msgstr "Übergeordneter Pfad"
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_set__parent_id
 msgid "Parent Set"
-msgstr "Übergeordneter Attributsatz"
+msgstr "Übergeordneter Merkmalssatz"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_option__attribute_id
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_option_wizard__attribute_id
 msgid "Product Attribute"
-msgstr "Produktattribut"
+msgstr "Produktmerkmal"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__readonly
@@ -853,18 +853,18 @@ msgstr "Überschreibbares HTML bereinigen"
 #. module: attribute_set
 #: model_terms:ir.ui.view,arch_db:attribute_set.view_attribute_option_search
 msgid "Search Attribute Options"
-msgstr "Attributoptionen durchsuchen"
+msgstr "Merkmalsoptionen durchsuchen"
 
 #. module: attribute_set
 #: model_terms:ir.ui.view,arch_db:attribute_set.view_attribute_set_search
 msgid "Search Attribute Sets"
-msgstr "Attributsätze durchsuchen"
+msgstr "Merkmalssätze durchsuchen"
 
 #. module: attribute_set
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_group_search_view
 #: model_terms:ir.ui.view,arch_db:attribute_set.view_attribute_attribute_search
 msgid "Search Attributes"
-msgstr "Attribute durchsuchen"
+msgstr "Merkmale durchsuchen"
 
 #. module: attribute_set
 #: model:ir.model.fields.selection,name:attribute_set.selection__attribute_attribute__attribute_type__select
@@ -899,7 +899,7 @@ msgstr "Sequenz in der Gruppe"
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_group__sequence
 msgid "Sequence in Set"
-msgstr "Sequenz im Attributsatz"
+msgstr "Sequenz im Merkmalssatz"
 
 #. module: attribute_set
 #: model:ir.model.fields,field_description:attribute_set.field_attribute_attribute__sequence_group
@@ -924,7 +924,7 @@ msgstr "Größe"
 #. module: attribute_set
 #: model_terms:ir.ui.view,arch_db:attribute_set.attribute_group_tree_view
 msgid "Sort Attribute"
-msgstr "Attribute sortieren"
+msgstr "Merkmale sortieren"
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__widget
@@ -955,7 +955,7 @@ msgstr "Text"
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_group__sequence
 msgid "The Group order in his attribute's Set"
-msgstr "Die Reihenfolge der Gruppe in ihrem Attributsatz"
+msgstr "Die Reihenfolge der Gruppe in ihrem Merkmalssatz"
 
 #. module: attribute_set
 #. odoo-python
@@ -965,14 +965,14 @@ msgid ""
 "option because its value cannot be stored as JSON. Please uncheck "
 "'Serialized' or choose a different attribute type."
 msgstr ""
-"Der Attributtyp '%(attr_type)s' ist nicht mit der Option 'Serialisiert' "
+"Der Merkmalstyp '%(attr_type)s' ist nicht mit der Option 'Serialisiert' "
 "vereinbar, weil sein Wert nicht als JSON gespeichert werden kann. Bitte "
-"deaktivieren Sie 'Serialisiert' oder wählen Sie einen anderen Attributtyp."
+"deaktivieren Sie 'Serialisiert' oder wählen Sie einen anderen Merkmalstyp."
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__sequence
 msgid "The attribute's order in his group"
-msgstr "Die Reihenfolge des Attributs in seiner Gruppe"
+msgstr "Die Reihenfolge des Merkmals in seiner Gruppe"
 
 #. module: attribute_set
 #: model:ir.model.fields,help:attribute_set.field_attribute_attribute__related
@@ -1018,7 +1018,7 @@ msgstr ""
 #: code:addons/attribute_set/models/attribute_set.py:0
 msgid "The parent attribute set must belong to the same model as the child."
 msgstr ""
-"Der übergeordnete Attributsatz muss zum selben Modell gehören wie der "
+"Der übergeordnete Merkmalssatz muss zum selben Modell gehören wie der "
 "untergeordnete."
 
 #. module: attribute_set
@@ -1059,7 +1059,7 @@ msgid ""
 "\n"
 "                    If the button is not visible, you need to erase the Domain value                    and Save first."
 msgstr ""
-"Verwenden Sie die Schaltfläche 'Attributoptionen laden' oder geben Sie eine "
+"Verwenden Sie die Schaltfläche 'Merkmalsoptionen laden' oder geben Sie eine "
 "Domain an,\n"
 "                    um die verfügbaren Optionen des relationalen"
 "                    Modells festzulegen.\n"
