@@ -47,6 +47,10 @@ class BuildViewCase(TransactionCase):
         from .models import ResCountry, ResPartner
 
         cls.loader.update_registry((ResPartner, ResCountry))
+        # Odoo checks after each test that no model gained new attributes
+        # since setUpClass started; accept the ones added by the fake models.
+        for model in cls.registry.values():
+            cls.attrs_before.setdefault(model._name, set()).update(vars(model))
 
         # Create a new inherited view with the 'attributes' placeholder.
         cls.view = cls.env["ir.ui.view"].create(
