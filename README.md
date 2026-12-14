@@ -24,6 +24,7 @@ addon | version | maintainers | summary
 [attribute_set](attribute_set/) | 18.0.1.0.1 |  | Attribute Set
 [pim](pim/) | 18.0.1.0.0 |  | Product Information Management
 [product_attribute_set](product_attribute_set/) | 18.0.1.0.0 |  | Product Attribute Set
+[product_search_multi_value](product_search_multi_value/) | 18.0.1.0.1 |  | Product Search Multi Value
 
 [//]: # (end addons)
 
