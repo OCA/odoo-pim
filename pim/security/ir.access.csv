@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_ir_model_fields_pim_reader,ir.model.fields pim reader,ir.model.fields,group_pim_reader,r,
