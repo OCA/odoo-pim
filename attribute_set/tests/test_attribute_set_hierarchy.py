@@ -4,6 +4,8 @@
 from odoo.exceptions import UserError, ValidationError  # noqa: F401
 from odoo.tests import TransactionCase
 
+from .common import load_fake_owner_models
+
 
 class TestAttributeSetHierarchy(TransactionCase):
     @classmethod
@@ -26,6 +28,7 @@ class TestAttributeSetHierarchy(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        load_fake_owner_models(cls)
 
         cls.model_id = cls.env.ref("base.model_res_partner").id
 

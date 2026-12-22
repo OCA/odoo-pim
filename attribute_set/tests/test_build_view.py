@@ -7,6 +7,8 @@ from lxml import etree
 
 from odoo.tests import Form, TransactionCase, users
 
+from .common import load_fake_owner_models
+
 
 class BuildViewCase(TransactionCase):
     @classmethod
@@ -26,6 +28,7 @@ class BuildViewCase(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        load_fake_owner_models(cls)
 
         # Create demo user instead of using demo data
         cls.demo = cls.env["res.users"].create(
