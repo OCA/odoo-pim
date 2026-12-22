@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-12-07 14:46+0000\n"
+"PO-Revision-Date: 2026-12-22 20:21+0000\n"
 "Last-Translator: Neves Parrottino <neves@alineas.it>\n"
 "Language-Team: none\n"
 "Language: it\n"
@@ -174,7 +174,7 @@ msgstr "Set di attributi predefinito"
 #: model:ir.model.fields,field_description:product_attribute_set.field_product_product__display_name
 #: model:ir.model.fields,field_description:product_attribute_set.field_product_template__display_name
 msgid "Display Name"
-msgstr ""
+msgstr "Nome visualizzato"
 
 #. module: product_attribute_set
 #: model:ir.model.fields,field_description:product_attribute_set.field_attribute_attribute__id
@@ -182,7 +182,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:product_attribute_set.field_product_product__id
 #: model:ir.model.fields,field_description:product_attribute_set.field_product_template__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: product_attribute_set
 #: model:ir.model,name:product_attribute_set.model_product_template
@@ -192,7 +192,7 @@ msgstr "Prodotto"
 #. module: product_attribute_set
 #: model:ir.module.module,shortdesc:base.module_product_attribute_set
 msgid "Product Attribute Set"
-msgstr ""
+msgstr "Set di attributi prodotto"
 
 #. module: product_attribute_set
 #: model:ir.model,name:product_attribute_set.model_product_category
