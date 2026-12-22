@@ -8,3 +8,4 @@ from . import test_controller
 from . import test_shop_ui
 from . import test_range_filter
 from . import test_pim_category_access
+from . import test_facet_cache
