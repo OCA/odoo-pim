@@ -3,14 +3,14 @@
 {
     "name": "Product Attribute Set Propagation",
     "summary": "Propagate attribute set values from one product to others",
-    "version": "16.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "PIM",
     "license": "AGPL-3",
     "author": "ForgeFlow,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/odoo-pim",
     "depends": ["product_attribute_set"],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "views/attribute_attribute_views.xml",
         "wizard/product_attribute_propagation_wizard_views.xml",
         "views/product_views.xml",

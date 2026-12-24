@@ -1,7 +1,7 @@
 # Copyright 2026 ForgeFlow S.L. (https://www.forgeflow.com)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 
 
 class ProductProduct(models.Model):
@@ -26,7 +26,7 @@ class ProductProduct(models.Model):
     def action_open_attribute_propagation_wizard(self):
         self.ensure_one()
         return {
-            "name": _("Propagate Attributes"),
+            "name": self.env._("Propagate Attributes"),
             "type": "ir.actions.act_window",
             "res_model": "product.attribute.propagation.wizard",
             "view_mode": "form",

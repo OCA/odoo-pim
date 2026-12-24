@@ -1,7 +1,9 @@
 # Copyright 2026 ForgeFlow S.L. (https://www.forgeflow.com)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from odoo import _, api, fields, models
+from markupsafe import Markup
+
+from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 
@@ -28,7 +30,6 @@ class ProductAttributePropagationWizard(models.TransientModel):
     )
     attribute_set_id = fields.Many2one(
         "attribute.set",
-        string="Attribute Set",
         compute="_compute_attribute_set_id",
     )
     target_product_tmpl_ids = fields.Many2many(
@@ -70,7 +71,7 @@ class ProductAttributePropagationWizard(models.TransientModel):
         for wizard in self:
             wizard.available_attribute_ids = (
                 wizard.attribute_set_id.attribute_ids.filtered(
-                    lambda a: a.model == wizard.propagation_model
+                    lambda a, model=wizard.propagation_model: a.model == model
                 )
             )
 
@@ -92,7 +93,7 @@ class ProductAttributePropagationWizard(models.TransientModel):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window",
-            "name": _("Propagate Attributes"),
+            "name": self.env._("Propagate Attributes"),
             "res_model": self._name,
             "res_id": self.id,
             "view_mode": "form",
@@ -132,15 +133,19 @@ class ProductAttributePropagationWizard(models.TransientModel):
         self.ensure_one()
         source, targets = self._get_source_and_targets()
         if not source:
-            raise UserError(_("No source product specified."))
+            raise UserError(self.env._("No source product specified."))
         if not source.attribute_set_id:
             raise UserError(
-                _("The source product does not have an attribute set assigned.")
+                self.env._(
+                    "The source product does not have an attribute set assigned."
+                )
             )
         if not targets:
-            raise UserError(_("Please select at least one target product."))
+            raise UserError(self.env._("Please select at least one target product."))
         if not self.attribute_ids:
-            raise UserError(_("Please select at least one attribute to propagate."))
+            raise UserError(
+                self.env._("Please select at least one attribute to propagate.")
+            )
         attributes = self.attribute_ids.filtered(
             lambda a: a.model == self.propagation_model
         )
@@ -149,12 +154,7 @@ class ProductAttributePropagationWizard(models.TransientModel):
             targets.write(vals)
         for target in targets:
             target.message_post(
-                body=_(
-                    "Attribute values propagated from <a href=# "
-                    "data-oe-model=%(model)s data-oe-id=%(id)s>%(name)s</a>.",
-                    model=source._name,
-                    id=source.id,
-                    name=source.display_name,
-                ),
+                body=Markup(self.env._("Attribute values propagated from %s."))
+                % source._get_html_link(),
             )
         return {"type": "ir.actions.act_window_close"}

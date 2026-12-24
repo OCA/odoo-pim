@@ -9,11 +9,11 @@
                 <group>
                     <field
                         name="source_product_tmpl_id"
-                        attrs="{'invisible': [('propagation_model', '!=', 'product.template')]}"
+                        invisible="propagation_model != 'product.template'"
                     />
                     <field
                         name="source_product_id"
-                        attrs="{'invisible': [('propagation_model', '!=', 'product.product')]}"
+                        invisible="propagation_model != 'product.product'"
                     />
                     <field name="attribute_set_id" />
                 </group>
@@ -21,39 +21,35 @@
                     <page
                         name="templates"
                         string="Target Products"
-                        attrs="{'invisible': [('propagation_model', '!=', 'product.template')]}"
+                        invisible="propagation_model != 'product.template'"
                     >
                         <field
                             name="target_product_tmpl_ids"
                             nolabel="1"
-                            attrs="{
-                                'required': [('propagation_model', '=', 'product.template')]
-                            }"
+                            required="propagation_model == 'product.template'"
                             domain="[('attribute_set_id', '=', attribute_set_id), ('id', '!=', source_product_tmpl_id)]"
                         >
-                            <tree>
+                            <list>
                                 <field name="name" />
                                 <field name="default_code" />
-                            </tree>
+                            </list>
                         </field>
                     </page>
                     <page
                         name="variants"
                         string="Target Product Variants"
-                        attrs="{'invisible': [('propagation_model', '!=', 'product.product')]}"
+                        invisible="propagation_model != 'product.product'"
                     >
                         <field
                             name="target_product_ids"
                             nolabel="1"
-                            attrs="{
-                                'required': [('propagation_model', '=', 'product.product')]
-                            }"
+                            required="propagation_model == 'product.product'"
                             domain="[('attribute_set_id', '=', attribute_set_id), ('id', '!=', source_product_id)]"
                         >
-                            <tree>
+                            <list>
                                 <field name="name" />
                                 <field name="default_code" />
-                            </tree>
+                            </list>
                         </field>
                     </page>
                     <page name="attributes" string="Attribute Propagation">
@@ -78,14 +74,14 @@
                             domain="[('id', 'in', available_attribute_ids)]"
                             options="{'no_create': 1, 'no_open': 1}"
                         >
-                            <tree editable="bottom" create="false">
+                            <list editable="bottom" create="false">
                                 <field name="field_description" readonly="1" />
                                 <field
                                     name="attribute_group_id"
                                     readonly="1"
                                     options="{'no_open': 1}"
                                 />
-                            </tree>
+                            </list>
                         </field>
                     </page>
                 </notebook>

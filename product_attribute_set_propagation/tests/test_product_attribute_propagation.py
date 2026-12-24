@@ -169,7 +169,8 @@ class TestProductAttributePropagation(TransactionCase):
         return self.env["product.attribute.propagation.wizard"].create(vals)
 
     def test_propagate_template_all_types(self):
-        """Test propagation of all attribute types, empty value overwrite, and chatter."""
+        """Test propagation of all attribute types, empty value overwrite
+        and chatter."""
         multi_options = self.attr_multi.option_ids[:2]
         self.source_tmpl.write(
             {
