@@ -153,8 +153,9 @@ class AttributeAttribute(models.Model):
         attrs = self._get_attrs()
         if self.widget:
             kwargs["widget"] = self.widget
-        if self.ttype == "binary":
-            kwargs["filename"] = f"{self.name}_filename"
+        filename = self._get_filename_field_name()
+        if filename:
+            kwargs["filename"] = filename
         if self.readonly:
             kwargs["readonly"] = str(True)
 
@@ -203,11 +204,23 @@ class AttributeAttribute(models.Model):
             kwargs["required"] = attrs["required"]
         efield = etree.SubElement(attribute_egroup, "field", **kwargs)
         setup_modifiers(efield)
-        if self.ttype == "binary":
-            kwargs = {"name": f"{self.name}_filename"}
+        if filename:
+            kwargs = {"name": filename}
             kwargs["invisible"] = str(True)
             extra_efield = etree.SubElement(attribute_egroup, "field", **kwargs)
             setup_modifiers(extra_efield)
+
+    def _get_filename_field_name(self):
+        """Return the name of the filename field of a binary attribute.
+
+        Binary attributes created before the filename fields were introduced
+        have none, so False is returned when the field does not exist.
+        """
+        self.ensure_one()
+        if self.ttype != "binary":
+            return False
+        filename = f"{self.name}_filename"
+        return filename if filename in self.env[self.model]._fields else False
 
     def _get_native_field_context(self):
         return str(self.env[self.field_id.model]._fields[self.field_id.name].context)
@@ -472,8 +485,8 @@ class AttributeAttribute(models.Model):
         return res
 
     def _get_filename_value(self, record):
-        filename = f"{self.field_id.name}_filename"
-        return record[filename]
+        filename = self._get_filename_field_name()
+        return record[filename] if filename else False
 
     def _delete_related_option_wizard(self, option_vals):
         """Delete related attribute's options wizards."""

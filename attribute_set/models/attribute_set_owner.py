@@ -113,7 +113,12 @@ class AttributeSetOwnerMixin(models.AbstractModel):
                 ("attribute_set_ids", "!=", False),
             ]
             attributes = self.env["attribute.attribute"].search(domain)
-            models[self._name].update(attributes.sudo().mapped("name"))
+            attributes = attributes.sudo()
+            models[self._name].update(attributes.mapped("name"))
+            # the binary widget needs the filename field it refers to
+            models[self._name].update(
+                filter(None, (a._get_filename_field_name() for a in attributes))
+            )
         return models
 
 

@@ -377,6 +377,47 @@ class BuildViewCase(TransactionCase):
         self.assertIn("x_attr_3", fields)
         self.assertIn("x_attr_4", fields)
 
+    def _create_binary_attribute(self, name):
+        return self._create_attribute(
+            {
+                "nature": "custom",
+                "name": name,
+                "attribute_type": "binary",
+                "sequence": 1,
+                "attribute_group_id": self.group_1.id,
+                "attribute_set_ids": [(6, 0, [self.set_1.id])],
+            }
+        )
+
+    def test_binary_filename_for_get_views(self):
+        # The filename field of a binary attribute is used by the binary widget
+        # (filename="..."), so it must be loaded with the view, otherwise the
+        # form cannot be opened in the web client.
+        self._create_binary_attribute("x_attr_binary")
+        result = self.env["res.partner"].get_views([(self.view.id, "form")])
+        fields = result["models"]["res.partner"]["fields"]
+        self.assertIn("x_attr_binary", fields)
+        self.assertIn("x_attr_binary_filename", fields)
+        eview = etree.fromstring(result["views"]["form"]["arch"])
+        attr = eview.xpath("//field[@name='x_attr_binary']")
+        self.assertEqual(attr[0].get("filename"), "x_attr_binary_filename")
+
+    def test_binary_without_filename_field(self):
+        # Binary attributes created before the filename fields existed (16.0)
+        # have no filename field: the view must not reference it.
+        self._create_binary_attribute("x_attr_binary")
+        self.env["ir.model.fields"].search(
+            [("name", "=", "x_attr_binary_filename"), ("model", "=", "res.partner")]
+        ).unlink()
+        result = self.env["res.partner"].get_views([(self.view.id, "form")])
+        fields = result["models"]["res.partner"]["fields"]
+        self.assertIn("x_attr_binary", fields)
+        self.assertNotIn("x_attr_binary_filename", fields)
+        eview = etree.fromstring(result["views"]["form"]["arch"])
+        attr = eview.xpath("//field[@name='x_attr_binary']")
+        self.assertIsNone(attr[0].get("filename"))
+        self.assertFalse(eview.xpath("//field[@name='x_attr_binary_filename']"))
+
     @users("attribute_user")
     def test_model_form_domain(self):
         # Test attributes modifications through form
